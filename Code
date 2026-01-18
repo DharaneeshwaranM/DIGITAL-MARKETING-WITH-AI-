@@ -1,0 +1,27 @@
+import joblib
+import numpy as np
+
+model = joblib.load("ad_click_model.pkl")
+scaler = joblib.load("scaler.pkl")
+
+features = [
+    "Age",
+    "Daily_Time_Spent",
+    "Income",
+    "Gender",
+    "Country_Code",
+    "Ad_Topic_Code"
+]
+
+user_input = []
+for f in features:
+    user_input.append(float(input(f"Enter {f}: ")))
+
+X = np.array(user_input).reshape(1, -1)
+X_scaled = scaler.transform(X)
+
+prediction = model.predict(X_scaled)[0]
+probability = model.predict_proba(X_scaled)[0][1]
+
+print("Prediction:", "Click" if prediction == 1 else "No Click")
+print("Click Probability:", round(probability, 2))p
